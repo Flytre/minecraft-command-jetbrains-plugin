@@ -1,0 +1,54 @@
+package net.flytre.command_parser;
+
+import com.intellij.lexer.FlexLexer;
+import com.intellij.psi.tree.IElementType;
+import net.flytre.command_parser.psi.McfunctionTypes;
+import com.intellij.psi.TokenType;
+
+
+%%
+
+%class McfunctionLexer
+%implements FlexLexer
+%unicode
+%function advance
+%type IElementType
+%eof{  return;
+%eof}
+
+NEWLINE=\n
+COMMENT=#[^\n\r]*
+STRING=('([^'\\]|\\.)*')| (\"([^\"\\]|\\.)*\")
+NUMBER=\d+(\.\d*)?
+WHITE_SPACE=[\ \t]
+L_SQUARE_BRACKET=\[
+EQUALS==
+COMMA=,
+R_SQUARE_BRACKET=\]
+L_CURLY_BRACKET=\{
+COLON=:
+R_CURLY_BRACKET=\}
+TARGET_SELECTOR=@(a|e|r|p|s)
+BOOL=(true)|(false)
+KEY=[a-z_]+?
+LETTER=[a-zA-Z]
+
+%state WAITING_VALUE
+
+%%
+<YYINITIAL> {NEWLINE}                           { yybegin(YYINITIAL); return McfunctionTypes.NEWLINE; }
+<YYINITIAL> {COMMENT}                           { yybegin(YYINITIAL); return McfunctionTypes.COMMENT; }
+<YYINITIAL> {STRING}                            { yybegin(YYINITIAL); return McfunctionTypes.STRING; }
+<YYINITIAL> {NUMBER}                            { yybegin(YYINITIAL); return McfunctionTypes.NUMBER; }
+<YYINITIAL> {BOOL}                              { yybegin(YYINITIAL); return McfunctionTypes.BOOL; }
+<YYINITIAL> {KEY}                               { yybegin(YYINITIAL); return McfunctionTypes.KEY; }
+<YYINITIAL> {WHITE_SPACE}                       { yybegin(YYINITIAL); return TokenType.WHITE_SPACE; }
+<YYINITIAL> {TARGET_SELECTOR}                   { yybegin(YYINITIAL); return McfunctionTypes.TARGET_SELECTOR; }
+<YYINITIAL> {L_SQUARE_BRACKET}                  { yybegin(YYINITIAL); return McfunctionTypes.L_SQUARE_BRACKET; }
+<YYINITIAL> {EQUALS}                            { yybegin(YYINITIAL); return McfunctionTypes.EQUALS; }
+<YYINITIAL> {COMMA}                             { yybegin(YYINITIAL); return McfunctionTypes.COMMA; }
+<YYINITIAL> {R_SQUARE_BRACKET}                  { yybegin(YYINITIAL); return McfunctionTypes.R_SQUARE_BRACKET; }
+<YYINITIAL> {L_CURLY_BRACKET}                   { yybegin(YYINITIAL); return McfunctionTypes.L_CURLY_BRACKET; }
+<YYINITIAL> {COLON}                             { yybegin(YYINITIAL); return McfunctionTypes.COLON; }
+<YYINITIAL> {R_CURLY_BRACKET}                   { yybegin(YYINITIAL); return McfunctionTypes.R_CURLY_BRACKET; }
+[^]                                             { return TokenType.BAD_CHARACTER; }

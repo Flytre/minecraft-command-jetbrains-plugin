@@ -1,0 +1,28 @@
+<idea-plugin>
+  <version>1.0.0</version>
+  <change-notes>Add change notes here.&lt;br&gt;
+      &lt;em&gt;most HTML tags may be used&lt;/em&gt;</change-notes>
+  <idea-version since-build="222.2964" until-build="222.*" />
+  <id>net.flytre.command-parser-plugin</id>
+  <name>Mcfunction Command Parser</name>
+  <vendor email="flytre@flytre.net" url="http://www.flytre.net">Flytre</vendor>
+  <description>Autocomplete and syntax highlighting for mcfunction files</description>
+  <!-- please see https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html
+         on how to target different products -->
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.java</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <fileType name="Minecraft Function" implementationClass="net.flytre.command_parser.McfunctionFileType" fieldName="INSTANCE" language="mcfunction" extensions="mcfunction" />
+    <lang.parserDefinition language="mcfunction" implementationClass="net.flytre.command_parser.McfunctionParserDefinition" />
+    <completion.contributor language="mcfunction" implementationClass="net.flytre.command_parser.McfunctionCompletionContributor" />
+    <lang.syntaxHighlighterFactory language="mcfunction" implementationClass="net.flytre.command_parser.McfunctionSyntaxHighlighterFactory" />
+    <annotator language="mcfunction" implementationClass="net.flytre.command_parser.McfunctionAnnotator" />
+    <externalAnnotator language="mcfunction" implementationClass="net.flytre.command_parser.McfunctionExternalAnnotator" />
+  </extensions>
+  <actions>
+    <!-- Add your actions here -->
+    <action id="net.flytre.command_parser.PopupDialogAction" class="net.flytre.command_parser.PopupDialogAction" text="Pop Dialog Action" description="SDK action example">
+      <add-to-group group-id="ToolsMenu" anchor="first" />
+    </action>
+  </actions>
+</idea-plugin>

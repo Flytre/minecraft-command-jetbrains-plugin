@@ -1,0 +1,35 @@
+{
+    parserClass="net.flytre.command_parser.McfunctionParser"
+
+    extends="com.intellij.extapi.psi.ASTWrapperPsiElement"
+
+    psiClassPrefix = "Mcfunction"
+    psiImplClassSuffix = "Impl"
+    psiPackage = "net.flytre.command_parser.psi"
+    psiImplPackage = "net.flytre.command_parser.psi.impl"
+
+    elementTypeHolderClass="net.flytre.command_parser.psi.McfunctionTypes"
+    elementTypeClass="net.flytre.command_parser.psi.McfunctionElementType"
+    tokenTypeClass="net.flytre.command_parser.psi.McfunctionTokenType"
+
+}
+
+//changes: integer and number should be lex types, so should range. Name argument should be a lex type, so should parameterized identif
+
+
+mcfunctionFile ::= (line NEWLINE)* line?
+line ::= (COMMENT | command)?
+command ::= argument+
+argument ::= keyword | entity_selector | location | parameterized_identifier | RANGE | NUMBER | INTEGER | BOOLEAN | nbt_compound | STRING | generic_argument
+keyword ::= (LOWERCASE_LETTER)+
+entity_selector ::= TARGET_SELECTOR (square_arguments)?
+key_value_pair ::= keyword EQUAL simple_value
+simple_value ::= BOOLEAN | RANGE | keyword | NUMBER
+square_arguments ::= LEFT_SQUARE_BRACKET ((key_value_pair COMMA)+)? key_value_pair RIGHT_SQUARE_BRACKET
+nbt_list ::= LEFT_SQUARE_BRACKET (((value COMMA)+)? value)? RIGHT_SQUARE_BRACKET
+nbt_compound ::= LEFT_CURLY_BRACE ((STRING COLON value COMMA)+)? STRING COLON value RIGHT_CURLY_BRACE
+value ::= nbt_compound | nbt_list | NUMBER | BOOLEAN | STRING
+generic_argument ::= (LOWERCASE_LETTER | UNDERSCORE | OTHER_CHAR | EQUAL | DASH | PERIOD | LEFT_CURLY_BRACE | RIGHT_SQUARE_BRACKET | LEFT_SQUARE_BRACKET | RIGHT_CURLY_BRACE | UPPERCASE_LETTER)+
+location ::= namespace ((LOWERCASE_LETTER | UNDERSCORE )+ SLASH)+ (LOWERCASE_LETTER | UNDERSCORE )+
+namespace ::= (LOWERCASE_LETTER | UNDERSCORE )+ COLON
+parameterized_identifier ::= namespace? (LOWERCASE_LETTER | UNDERSCORE )+ (square_arguments)? nbt_compound?

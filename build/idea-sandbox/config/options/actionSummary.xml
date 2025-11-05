@@ -1,0 +1,73 @@
+<application>
+  <component name="ActionsLocalSummary">
+    <e n="$SelectAll">
+      <i c="3" l="1655060911693" />
+    </e>
+    <e n="$Undo">
+      <i c="10" l="1655060935602" />
+    </e>
+    <e n="EditorBackSpace">
+      <i c="17" l="1655065324407" />
+    </e>
+    <e n="EditorChooseLookupItem">
+      <i c="1" l="1655060917543" />
+    </e>
+    <e n="EditorCopy">
+      <i c="4" l="1655072258394" />
+    </e>
+    <e n="EditorEnter">
+      <i c="10" l="1655060927762" />
+    </e>
+    <e n="EditorEscape">
+      <i c="1" l="1655072087085" />
+    </e>
+    <e n="EditorPaste">
+      <i c="7" l="1655072259232" />
+    </e>
+    <e n="EditorRight">
+      <i c="4" l="1655065324199" />
+    </e>
+    <e n="Find">
+      <i c="3" l="1655072258699" />
+    </e>
+    <e n="GotoAction">
+      <i c="2" l="1655060904617" />
+    </e>
+    <e n="GotoNextError">
+      <i c="7" l="1655065306186" />
+    </e>
+    <e n="NewClass">
+      <i c="1" l="1655060910282" />
+    </e>
+    <e n="NewFile">
+      <i c="1" l="1655060938049" />
+    </e>
+    <e n="PsiViewer">
+      <i c="2" l="1655060876668" />
+    </e>
+    <e n="PsiViewerForContext">
+      <i c="9" l="1655071941937" />
+    </e>
+    <e n="ReformatCode">
+      <i c="1" l="1655060376557" />
+    </e>
+    <e n="SaveAll">
+      <i c="6" l="1655065324873" />
+    </e>
+    <e n="Tree-selectNext">
+      <i c="15" l="1655060355576" />
+    </e>
+    <e n="Tree-selectPrevious">
+      <i c="3" l="1655060354731" />
+    </e>
+    <e n="WelcomeScreen.OpenProject">
+      <i c="1" l="1655059536209" />
+    </e>
+    <e n="com.intellij.find.editorHeaderActions.NextOccurrenceAction">
+      <i c="21" l="1655072276899" />
+    </e>
+    <e n="com.intellij.openapi.fileEditor.impl.tabActions.CloseTab">
+      <i c="2" l="1655060926949" />
+    </e>
+  </component>
+</application>

@@ -1,0 +1,62 @@
+{
+  "pageCacheStats" : {
+    "cachedChannelsStatistics" : {
+      "hit" : 587,
+      "miss" : 0,
+      "load" : 104,
+      "capacity" : 400
+    },
+    "uncachedFileAccess" : 189,
+    "maxRegisteredFiles" : 699,
+    "maxCacheSizeInBytes" : 313622528,
+    "pageHit" : 3886,
+    "pageFastCacheHit" : 746915,
+    "pageMiss" : 0,
+    "pageLoad" : 813,
+    "disposedBuffers" : 281,
+    "capacityInBytes" : 515899392
+  },
+  "vfsStorageStats" : {
+    "statsPerEnumerator" : {
+      "contentHashes.dat" : {
+        "collisions" : 0,
+        "values" : 42,
+        "dataFileSizeInBytes" : 840,
+        "storageSizeInBytes" : 96,
+        "btreeStatistics" : {
+          "pages" : 1,
+          "elements" : 42,
+          "height" : 1,
+          "moves" : 0,
+          "leafPages" : 1,
+          "maxSearchStepsInRequest" : 1,
+          "searchRequests" : 98,
+          "searchSteps" : 2,
+          "pageCapacity" : 32768,
+          "sizeInBytes" : 32768
+        }
+      },
+      "names.dat" : {
+        "collisions" : 4,
+        "values" : 75926,
+        "dataFileSizeInBytes" : 2278666,
+        "storageSizeInBytes" : 160,
+        "btreeStatistics" : {
+          "pages" : 33,
+          "elements" : 75923,
+          "height" : 2,
+          "moves" : 261,
+          "leafPages" : 32,
+          "maxSearchStepsInRequest" : 77,
+          "searchRequests" : 289432,
+          "searchSteps" : 410564,
+          "pageCapacity" : 32768,
+          "sizeInBytes" : 1081344
+        }
+      }
+    }
+  },
+  "indexStorageStats" : {
+    "indexStoragesStats" : { }
+  }
+}

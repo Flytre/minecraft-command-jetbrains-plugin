@@ -1,0 +1,87 @@
+{
+  "pageCacheStats" : {
+    "cachedChannelsStatistics" : {
+      "hit" : 526,
+      "miss" : 0,
+      "load" : 102,
+      "capacity" : 400
+    },
+    "uncachedFileAccess" : 189,
+    "maxRegisteredFiles" : 699,
+    "maxCacheSizeInBytes" : 311508992,
+    "pageHit" : 3857,
+    "pageFastCacheHit" : 695962,
+    "pageMiss" : 0,
+    "pageLoad" : 809,
+    "disposedBuffers" : 278,
+    "capacityInBytes" : 515899392
+  },
+  "vfsStorageStats" : {
+    "statsPerEnumerator" : {
+      "contentHashes.dat" : {
+        "collisions" : 0,
+        "values" : 38,
+        "dataFileSizeInBytes" : 760,
+        "storageSizeInBytes" : 96,
+        "btreeStatistics" : {
+          "pages" : 1,
+          "elements" : 38,
+          "height" : 1,
+          "moves" : 0,
+          "leafPages" : 1,
+          "maxSearchStepsInRequest" : 1,
+          "searchRequests" : 90,
+          "searchSteps" : 2,
+          "pageCapacity" : 32768,
+          "sizeInBytes" : 32768
+        }
+      },
+      "names.dat" : {
+        "collisions" : 4,
+        "values" : 75913,
+        "dataFileSizeInBytes" : 2278486,
+        "storageSizeInBytes" : 160,
+        "btreeStatistics" : {
+          "pages" : 33,
+          "elements" : 75910,
+          "height" : 2,
+          "moves" : 261,
+          "leafPages" : 32,
+          "maxSearchStepsInRequest" : 77,
+          "searchRequests" : 289407,
+          "searchSteps" : 410490,
+          "pageCapacity" : 32768,
+          "sizeInBytes" : 1081344
+        }
+      }
+    }
+  },
+  "indexStorageStats" : {
+    "indexStoragesStats" : { }
+  },
+  "otherStorageStats" : {
+    "statsPerPhm" : {
+      "$USER_HOME$/IdeaProjects/command-parser-plugin/build/idea-sandbox/system/frameworks/detection/Test.eda55d7c/files" : {
+        "persistentEnumeratorStatistics" : {
+          "collisions" : 0,
+          "values" : 0,
+          "dataFileSizeInBytes" : 0,
+          "storageSizeInBytes" : 96,
+          "btreeStatistics" : {
+            "pages" : 0,
+            "elements" : 0,
+            "height" : 0,
+            "moves" : 0,
+            "leafPages" : 1,
+            "maxSearchStepsInRequest" : 0,
+            "searchRequests" : 0,
+            "searchSteps" : 0,
+            "pageCapacity" : 32768,
+            "sizeInBytes" : 0
+          }
+        },
+        "valueStorageSizeInBytes" : 0
+      }
+    }
+  }
+}

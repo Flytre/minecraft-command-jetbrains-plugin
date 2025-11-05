@@ -1,0 +1,37 @@
+{
+    parserClass="net.flytre.command_parser.McfunctionParser"
+
+    extends="com.intellij.extapi.psi.ASTWrapperPsiElement"
+
+    psiClassPrefix = "Mcfunction"
+    psiImplClassSuffix = "Impl"
+    psiPackage = "net.flytre.command_parser.psi"
+    psiImplPackage = "net.flytre.command_parser.psi.impl"
+
+    elementTypeHolderClass="net.flytre.command_parser.psi.McfunctionTypes"
+    elementTypeClass="net.flytre.command_parser.psi.McfunctionElementType"
+    tokenTypeClass="net.flytre.command_parser.psi.McfunctionTokenType"
+}
+
+mcfunctionFile ::= line*
+
+line ::= (COMMENT | command)? NEWLINE
+
+command ::= (argument)+
+
+value ::= (BOOL | square_list | nbt_compound | STRING | NUMBER)
+
+square_list ::= L_SQUARE_BRACKET (((value COMMA)+)? value)? R_SQUARE_BRACKET
+
+square_args ::= L_SQUARE_BRACKET ((((KEY EQUALS)? value COMMA)+)? KEY EQUALS value)? R_SQUARE_BRACKET
+
+
+nbt_compound ::= L_CURLY_BRACKET ((STRING COLON value COMMA)+)? STRING COLON value R_CURLY_BRACKET
+
+entity_selector ::= TARGET_SELECTOR (square_args)?
+
+literal ::= (LETTER | COLON | EQUALS | PUNCT) (LETTER | COLON | EQUALS)
+
+literal_with_args ::= literal square_args
+
+argument ::= (BOOL  | entity_selector | literal_with_args | nbt_compound | KEY | literal | STRING | NUMBER)

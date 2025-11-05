@@ -1,0 +1,12 @@
+Target selectors
+operators in scoreboard operation
+true/false
+highlight nonkeywords like block states differently
+
+InlayParameterHintsProvider
+
+
+bingo:
+eff starting items
+increase supply drop warning time
+remove some rng items
